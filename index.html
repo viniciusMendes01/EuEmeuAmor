@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nossas História de Amor 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8a0b4;
+    --rose-light: #f5d0dc;
+    --rose-deep: #c4617f;
+    --blush: #fdf0f4;
+    --cream: #fdf8f5;
+    --text-dark: #3d2030;
+    --text-mid: #7a4a5c;
+    --text-light: #b07b8e;
+    --gold: #c9a96e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* PETAL ANIMATION */
+  .petals-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -20px;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(40px); opacity: 0; }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    background: rgba(253, 240, 244, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rose-light);
+    z-index: 100;
+    padding: 14px 0;
+  }
+
+  nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    list-style: none;
+  }
+
+  nav a {
+    text-decoration: none;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    transition: color 0.3s;
+  }
+
+  nav a:hover { color: var(--rose-deep); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 20px 60px;
+    background: linear-gradient(160deg, #fdf0f4 0%, #fdf8f5 50%, #f9edf3 100%);
+    position: relative;
+  }
+
+  .hero-decoration {
+    position: absolute;
+    opacity: 0.12;
+    font-size: 200px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.12; }
+    50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.18; }
+  }
+
+  .hero-names {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 90px);
+    color: var(--text-dark);
+    line-height: 1.1;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .hero-names span {
+    color: var(--rose-deep);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 50px;
+  }
+
+  /* COUNTER */
+  .counter-box {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  .counter-item {
+    text-align: center;
+    background: white;
+    border: 1px solid var(--rose-light);
+    border-radius: 16px;
+    padding: 20px 28px;
+    min-width: 100px;
+    box-shadow: 0 4px 20px rgba(232, 160, 180, 0.15);
+  }
+
+  .counter-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    color: var(--rose-deep);
+    display: block;
+    line-height: 1;
+  }
+
+  .counter-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    display: block;
+    margin-top: 6px;
+  }
+
+  .start-date-form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .start-date-form label {
+    font-size: 13px;
+    color: var(--text-mid);
+    letter-spacing: 1px;
+  }
+
+  .start-date-form input[type="date"] {
+    padding: 8px 14px;
+    border: 1px solid var(--rose-light);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Lato', sans-serif;
+    color: var(--text-dark);
+    background: white;
+    cursor: pointer;
+  }
+
+  .btn-rose {
+    background: var(--rose-deep);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .btn-rose:hover { background: #b5506e; transform: translateY(-1px); }
+
+  /* SECTION STYLES */
+  section {
+    padding: 90px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 48px);
+    color: var(--text-dark);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .section-title span { color: var(--rose-deep); font-style: italic; }
+
+  .section-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+    margin: 20px auto 50px;
+  }
+
+  /* TIMELINE */
+  #historia { background: white; max-width: 100%; padding: 90px 20px; }
+  #historia .inner { max-width: 800px; margin: 0 auto; }
+
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--rose-light), var(--rose), var(--rose-light));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+    background: var(--blush);
+    border-radius: 16px;
+    padding: 24px 28px;
+    border: 1px solid var(--rose-light);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .timeline-item:hover {
+    transform: translateX(6px);
+    box-shadow: 0 8px 30px rgba(196, 97, 127, 0.12);
+  }
+
+  .timeline-item::before {
+    content: '♥';
+    position: absolute;
+    left: -41px;
+    top: 26px;
+    width: 22px;
+    height: 22px;
+    background: var(--rose);
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 22px;
+  }
+
+  .timeline-date {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    margin-bottom: 8px;
+  }
+
+  .timeline-title-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .timeline-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-mid);
+  }
+
+  .btn-add {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1.5px dashed var(--rose);
+    color: var(--rose-deep);
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    width: 100%;
+    justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+    margin-top: 10px;
+  }
+
+  .btn-add:hover { background: var(--blush); transform: translateY(-1px); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(61, 32, 48, 0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 20px;
+    padding: 36px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(61, 32, 48, 0.2);
+    position: relative;
+  }
+
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+  }
+
+  .modal label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 6px;
+    margin-top: 16px;
+  }
+
+  .modal input, .modal textarea, .modal select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--rose-light);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Lato', sans-serif;
+    color: var(--text-dark);
+    background: var(--blush);
+  }
+
+  .modal textarea { resize: vertical; min-height: 90px; }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--text-light);
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    justify-content: flex-end;
+  }
+
+  .btn-outline {
+    background: none;
+    border: 1px solid var(--rose-light);
+    color: var(--text-mid);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+  }
+
+  /* GALLERY */
+  #galeria { background: var(--cream); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+  }
+
+  .gallery-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: var(--rose-light);
+    border: 1px solid var(--rose-light);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .gallery-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 40px rgba(196, 97, 127, 0.25);
+  }
+
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+
+  .gallery-item:hover img { transform: scale(1.05); }
+
+  .gallery-item .caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(61, 32, 48, 0.75));
+    color: white;
+    padding: 24px 14px 14px;
+    font-size: 13px;
+    transform: translateY(100%);
+    transition: transform 0.3s;
+  }
+
+  .gallery-item:hover .caption { transform: translateY(0); }
+
+  .gallery-item .delete-btn {
+    position: absolute;
+    top: 8px; right: 8px;
+    background: rgba(255,255,255,0.85);
+    border: none;
+    border-radius: 50%;
+    width: 28px; height: 28px;
+    font-size: 14px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: var(--rose-deep);
+  }
+
+  .gallery-item:hover .delete-btn { display: flex; }
+
+  .gallery-add-card {
+    border-radius: 16px;
+    border: 2px dashed var(--rose);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    cursor: pointer;
+    background: none;
+    transition: background 0.2s;
+    gap: 10px;
+    color: var(--rose-deep);
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+  }
+
+  .gallery-add-card:hover { background: var(--blush); }
+  .gallery-add-card span { font-size: 32px; }
+
+  /* DECLARATIONS */
+  #declaracoes { background: white; max-width: 100%; padding: 90px 20px; }
+  #declaracoes .inner { max-width: 900px; margin: 0 auto; }
+
+  .declarations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .declaration-card {
+    background: linear-gradient(140deg, #fdf0f4, #fdf8f5);
+    border: 1px solid var(--rose-light);
+    border-radius: 20px;
+    padding: 28px 24px;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .declaration-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(196, 97, 127, 0.15);
+  }
+
+  .declaration-card .quote-icon {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    color: var(--rose-light);
+    line-height: 1;
+    position: absolute;
+    top: 12px; left: 18px;
+  }
+
+  .declaration-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-mid);
+    margin-top: 30px;
+    padding-top: 10px;
+  }
+
+  .declaration-from {
+    margin-top: 16px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+  }
+
+  .declaration-date-text {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  .decl-delete {
+    position: absolute;
+    top: 12px; right: 14px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: var(--rose-light);
+    transition: color 0.2s;
+  }
+
+  .decl-delete:hover { color: var(--rose-deep); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 50px 20px;
+    background: var(--blush);
+    border-top: 1px solid var(--rose-light);
+    font-size: 13px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+  }
+
+  footer .footer-heart {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 12px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.2); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.15); }
+    70% { transform: scale(1); }
+  }
+
+  /* LIGHTBOX */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 10, 20, 0.92);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 16px;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 20px; right: 24px;
+    font-size: 32px;
+    color: white;
+    cursor: pointer;
+    background: none;
+    border: none;
+    line-height: 1;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav ul { gap: 16px; }
+    nav a { font-size: 11px; letter-spacing: 0.8px; }
+    .counter-item { padding: 14px 18px; min-width: 80px; }
+    .counter-num { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals-container" id="petals"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <ul>
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#historia">Nossa História</a></li>
+    <li><a href="#galeria">Fotos</a></li>
+    <li><a href="#declaracoes">Declarações</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-decoration">♥</div>
+
+  <p class="hero-subtitle">o nosso espaço especial</p>
+  <h1 class="hero-names" id="heroNames">
+    <span id="nome1Edit">Ela</span> & <span id="nome2Edit">Ele</span>
+  </h1>
+  <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--text-light);margin-bottom:40px;" id="heroQuote">
+    "Cada dia ao seu lado é o melhor dia da minha vida."
+  </p>
+
+  <div class="counter-box">
+    <div class="counter-item">
+      <span class="counter-num" id="countDays">0</span>
+      <span class="counter-label">Dias</span>
+    </div>
+    <div class="counter-item">
+      <span class="counter-num" id="countHours">0</span>
+      <span class="counter-label">Horas</span>
+    </div>
+    <div class="counter-item">
+      <span class="counter-num" id="countMinutes">0</span>
+      <span class="counter-label">Minutos</span>
+    </div>
+    <div class="counter-item">
+      <span class="counter-num" id="countSeconds">0</span>
+      <span class="counter-label">Segundos</span>
+    </div>
+  </div>
+
+  <div class="start-date-form">
+    <label for="startDate">Começamos em:</label>
+    <input type="date" id="startDate">
+    <button class="btn-rose" onclick="saveStartDate()">Salvar data</button>
+  </div>
+
+  <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+    <button class="btn-outline" style="background:white;" onclick="openModal('modalNomes')">✏️ Editar nossos nomes</button>
+    <button class="btn-outline" style="background:white;" onclick="openModal('modalFrase')">💬 Editar frase</button>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<div id="historia" style="background:white;padding:90px 20px;">
+<div class="inner">
+  <h2 class="section-title">Nossa <span>História</span></h2>
+  <div class="section-divider"></div>
+
+  <div class="timeline" id="timeline">
+    <!-- populated by JS -->
+  </div>
+
+  <button class="btn-add" onclick="openModal('modalTimeline')">
+    ＋ Adicionar momento
+  </button>
+</div>
+</div>
+
+<!-- GALLERY -->
+<section id="galeria" style="background:var(--cream);">
+  <h2 class="section-title">Nossas <span>Fotos</span></h2>
+  <div class="section-divider"></div>
+
+  <div class="gallery-grid" id="galleryGrid">
+    <button class="gallery-add-card" onclick="document.getElementById('photoInput').click()">
+      <span>📷</span>
+      Adicionar foto
+    </button>
+  </div>
+  <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handlePhotos(event)">
+</section>
+
+<!-- DECLARATIONS -->
+<div id="declaracoes" style="background:white;padding:90px 20px;">
+<div class="inner">
+  <h2 class="section-title">Nossas <span>Declarações</span></h2>
+  <div class="section-divider"></div>
+
+  <div class="declarations-grid" id="declGrid">
+    <!-- populated by JS -->
+  </div>
+
+  <button class="btn-add" onclick="openModal('modalDeclaration')" style="margin-top:30px;">
+    ♥ Escrever declaração
+  </button>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-heart">♥</span>
+  Feito com todo o amor do mundo &nbsp;·&nbsp; O nosso cantinho especial
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- MODALS -->
+
+<!-- Nomes Modal -->
+<div class="modal-overlay" id="modalNomes">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modalNomes')">✕</button>
+    <h3>Nossos Nomes 💕</h3>
+    <label>Seu nome</label>
+    <input type="text" id="inputNome1" placeholder="Nome dela">
+    <label>Nome do(a) parceiro(a)</label>
+    <input type="text" id="inputNome2" placeholder="Nome dele">
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal('modalNomes')">Cancelar</button>
+      <button class="btn-rose" onclick="saveNomes()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Frase Modal -->
+<div class="modal-overlay" id="modalFrase">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modalFrase')">✕</button>
+    <h3>Frase do Casal 💬</h3>
+    <label>Frase especial</label>
+    <textarea id="inputFrase" rows="3" placeholder="Escreva algo bonito sobre vocês..."></textarea>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal('modalFrase')">Cancelar</button>
+      <button class="btn-rose" onclick="saveFrase()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Timeline Modal -->
+<div class="modal-overlay" id="modalTimeline">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modalTimeline')">✕</button>
+    <h3>Novo Momento ✨</h3>
+    <label>Data</label>
+    <input type="date" id="tDate">
+    <label>Título do momento</label>
+    <input type="text" id="tTitle" placeholder="Ex: Nosso primeiro beijo">
+    <label>Descrição</label>
+    <textarea id="tDesc" placeholder="Conte como foi esse momento especial..."></textarea>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal('modalTimeline')">Cancelar</button>
+      <button class="btn-rose" onclick="saveTimeline()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Declaration Modal -->
+<div class="modal-overlay" id="modalDeclaration">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modalDeclaration')">✕</button>
+    <h3>Declaração de Amor 💌</h3>
+    <label>De quem</label>
+    <input type="text" id="dFrom" placeholder="Seu nome">
+    <label>Declaração</label>
+    <textarea id="dText" rows="5" placeholder="Escreva o que está no seu coração..."></textarea>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeModal('modalDeclaration')">Cancelar</button>
+      <button class="btn-rose" onclick="saveDeclaration()">Publicar ♥</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// PETALS
+const petalContainer = document.getElementById('petals');
+const petalSVGs = [
+  `<svg width="18" height="22" viewBox="0 0 18 22"><ellipse cx="9" cy="11" rx="6" ry="10" fill="#f0a8bc" opacity="0.7" transform="rotate(-15,9,11)"/></svg>`,
+  `<svg width="14" height="18" viewBox="0 0 14 18"><ellipse cx="7" cy="9" rx="4" ry="8" fill="#e8a0b4" opacity="0.6" transform="rotate(20,7,9)"/></svg>`,
+  `<svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0 C5 0 10 4 5 10 C0 4 5 0Z" fill="#f5c0d0" opacity="0.65"/></svg>`
+];
+
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  const svgIdx = i % petalSVGs.length;
+  p.innerHTML = petalSVGs[svgIdx];
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (8 + Math.random() * 10) + 's';
+  p.style.animationDelay = (Math.random() * 12) + 's';
+  p.style.transform = `scale(${0.5 + Math.random()})`;
+  petalContainer.appendChild(p);
+}
+
+// STORAGE HELPERS
+function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+function load(key, def) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch(e){ return def; } }
+
+// MODAL
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) m.classList.remove('open'); });
+});
+
+// NAMES
+function loadNomes() {
+  const n = load('nomes', { n1: 'Ela', n2: 'Ele' });
+  document.getElementById('nome1Edit').textContent = n.n1;
+  document.getElementById('nome2Edit').textContent = n.n2;
+  document.getElementById('inputNome1').value = n.n1;
+  document.getElementById('inputNome2').value = n.n2;
+}
+function saveNomes() {
+  const n1 = document.getElementById('inputNome1').value.trim() || 'Ela';
+  const n2 = document.getElementById('inputNome2').value.trim() || 'Ele';
+  save('nomes', { n1, n2 });
+  document.getElementById('nome1Edit').textContent = n1;
+  document.getElementById('nome2Edit').textContent = n2;
+  closeModal('modalNomes');
+}
+
+// FRASE
+function loadFrase() {
+  const f = load('frase', 'Cada dia ao seu lado é o melhor dia da minha vida.');
+  document.getElementById('heroQuote').textContent = `"${f}"`;
+  document.getElementById('inputFrase').value = f;
+}
+function saveFrase() {
+  const f = document.getElementById('inputFrase').value.trim() || 'Cada dia ao seu lado é o melhor dia da minha vida.';
+  save('frase', f);
+  document.getElementById('heroQuote').textContent = `"${f}"`;
+  closeModal('modalFrase');
+}
+
+// COUNTER
+let counterInterval;
+function startCounter(dateStr) {
+  if (counterInterval) clearInterval(counterInterval);
+  function update() {
+    const start = new Date(dateStr + 'T00:00:00');
+    const now = new Date();
+    const diff = now - start;
+    if (diff < 0) { ['Days','Hours','Minutes','Seconds'].forEach(u => document.getElementById('count'+u).textContent = '0'); return; }
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    document.getElementById('countDays').textContent = days;
+    document.getElementById('countHours').textContent = hours;
+    document.getElementById('countMinutes').textContent = minutes;
+    document.getElementById('countSeconds').textContent = seconds;
+  }
+  update();
+  counterInterval = setInterval(update, 1000);
+}
+function saveStartDate() {
+  const d = document.getElementById('startDate').value;
+  if (!d) return;
+  save('startDate', d);
+  startCounter(d);
+}
+function loadCounter() {
+  const d = load('startDate', null);
+  if (d) { document.getElementById('startDate').value = d; startCounter(d); }
+}
+
+// TIMELINE
+let timelineItems = [];
+function renderTimeline() {
+  const el = document.getElementById('timeline');
+  el.innerHTML = '';
+  timelineItems.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'timeline-item';
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <p class="timeline-date">${formatDate(item.date)}</p>
+          <p class="timeline-title-text">${escHtml(item.title)}</p>
+          <p class="timeline-desc">${escHtml(item.desc)}</p>
+        </div>
+        <button onclick="deleteTimeline(${i})" style="background:none;border:none;cursor:pointer;color:var(--rose-light);font-size:18px;padding:0 0 0 12px;flex-shrink:0;" title="Remover">✕</button>
+      </div>`;
+    el.appendChild(div);
+  });
+}
+function saveTimeline() {
+  const d = document.getElementById('tDate').value;
+  const t = document.getElementById('tTitle').value.trim();
+  const desc = document.getElementById('tDesc').value.trim();
+  if (!t) return;
+  timelineItems.push({ date: d, title: t, desc });
+  timelineItems.sort((a, b) => (a.date || '') > (b.date || '') ? 1 : -1);
+  save('timeline', timelineItems);
+  renderTimeline();
+  ['tDate','tTitle','tDesc'].forEach(id => document.getElementById(id).value = '');
+  closeModal('modalTimeline');
+}
+function deleteTimeline(i) {
+  timelineItems.splice(i, 1);
+  save('timeline', timelineItems);
+  renderTimeline();
+}
+function loadTimeline() {
+  timelineItems = load('timeline', []);
+  renderTimeline();
+}
+
+// GALLERY
+let photos = [];
+function handlePhotos(e) {
+  const files = Array.from(e.target.files);
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const caption = prompt('Legenda para esta foto (opcional):') || '';
+      photos.push({ src: ev.target.result, caption });
+      save('photos', photos);
+      renderGallery();
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = '';
+}
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = '';
+  photos.forEach((photo, i) => {
+    const div = document.createElement('div');
+    div.className = 'gallery-item';
+    div.innerHTML = `
+      <img src="${photo.src}" alt="${escHtml(photo.caption)}" onclick="openLightbox('${photo.src}')">
+      ${photo.caption ? `<div class="caption">${escHtml(photo.caption)}</div>` : ''}
+      <button class="delete-btn" onclick="deletePhoto(${i},event)" title="Remover">✕</button>`;
+    grid.appendChild(div);
+  });
+  const addBtn = document.createElement('button');
+  addBtn.className = 'gallery-add-card';
+  addBtn.innerHTML = '<span>📷</span>Adicionar foto';
+  addBtn.onclick = () => document.getElementById('photoInput').click();
+  grid.appendChild(addBtn);
+}
+function deletePhoto(i, e) {
+  e.stopPropagation();
+  photos.splice(i, 1);
+  save('photos', photos);
+  renderGallery();
+}
+function loadGallery() {
+  photos = load('photos', []);
+  renderGallery();
+}
+
+// LIGHTBOX
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+// DECLARATIONS
+let declarations = [];
+function saveDeclaration() {
+  const from = document.getElementById('dFrom').value.trim();
+  const text = document.getElementById('dText').value.trim();
+  if (!text) return;
+  declarations.unshift({ from: from || 'Anônimo', text, date: new Date().toLocaleDateString('pt-BR') });
+  save('declarations', declarations);
+  renderDeclarations();
+  document.getElementById('dFrom').value = '';
+  document.getElementById('dText').value = '';
+  closeModal('modalDeclaration');
+}
+function deleteDeclaration(i) {
+  declarations.splice(i, 1);
+  save('declarations', declarations);
+  renderDeclarations();
+}
+function renderDeclarations() {
+  const grid = document.getElementById('declGrid');
+  if (declarations.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px 0;color:var(--text-light);font-family:'Playfair Display',serif;font-style:italic;font-size:18px;">Nenhuma declaração ainda... Seja o primeiro a escrever! 💕</div>`;
+    return;
+  }
+  grid.innerHTML = '';
+  declarations.forEach((d, i) => {
+    const card = document.createElement('div');
+    card.className = 'declaration-card';
+    card.innerHTML = `
+      <button class="decl-delete" onclick="deleteDeclaration(${i})" title="Remover">✕</button>
+      <div class="quote-icon">"</div>
+      <p class="declaration-text">${escHtml(d.text)}</p>
+      <p class="declaration-from">— ${escHtml(d.from)}</p>
+      <p class="declaration-date-text">${d.date}</p>`;
+    grid.appendChild(card);
+  });
+}
+function loadDeclarations() {
+  declarations = load('declarations', []);
+  renderDeclarations();
+}
+
+// HELPERS
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const [y, m, d] = dateStr.split('-');
+  const months = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  return `${d} ${months[parseInt(m)-1]} ${y}`;
+}
+
+// INIT
+loadNomes();
+loadFrase();
+loadCounter();
+loadTimeline();
+loadGallery();
+loadDeclarations();
+</script>
+</body>
+</html>
